@@ -1,0 +1,401 @@
+1
+00:00:00,350 --> 00:00:09,471
+Willkommen bei Jouleon. In diesem Video legen wir einen Boost Converter
+von 400 auf 850 V aus und nutzen die wichtigsten Werkzeuge der App.
+
+2
+00:00:10,621 --> 00:00:15,671
+Beim Start zeigt Jouleon Beispiele zum
+Öffnen und eine Eingabezeile für Befehle.
+
+3
+00:00:15,821 --> 00:00:19,485
+Wir beginnen neu: auf „New“ klicken
+und den Boost Converter wählen.
+
+4
+00:00:19,635 --> 00:00:21,702
+Zuerst ein Name für das Projekt.
+
+5
+00:00:22,975 --> 00:00:27,937
+Dann der Arbeitspunkt: 400
+V Eingang, 850 V Ausgang.
+
+6
+00:00:28,087 --> 00:00:35,121
+25 A bei 400 V sind 10 kW, also
+beträgt der Ausgangsstrom 11,76 A.
+
+7
+00:00:35,271 --> 00:00:40,364
+Der Rippelstrom ist 5 A Spitze-Spitze,
+geschaltet wird mit 100 kHz.
+
+8
+00:00:40,514 --> 00:00:47,072
+Für beide Schalter nehmen wir ein reales Bauteil
+aus der Bibliothek: einen SiC-MOSFET mit 1200 V.
+
+9
+00:00:47,222 --> 00:00:51,653
+Kühlung: 1 K/W vom Gehäuse
+zur Umgebung, je Schalter.
+
+10
+00:00:52,322 --> 00:00:57,222
+Mehr braucht es für eine erste Antwort nicht:
+„Calculate“ drücken, oder Strg und Enter.
+
+11
+00:00:57,372 --> 00:01:02,562
+51 W Verluste in den Schaltern
+und 99,5 % Wirkungsgrad.
+
+12
+00:01:02,712 --> 00:01:07,528
+Die Balken zeigen, woher die Verluste kommen:
+Leitverluste blau, Schaltverluste orange.
+
+13
+00:01:07,678 --> 00:01:14,264
+Die Tabelle nennt die Sperrschichttemperaturen. Der untere
+Schalter erreicht 98 °C, deutlich unter seiner Grenze.
+
+14
+00:01:14,794 --> 00:01:20,953
+Das war die schnelle Formel. Für Kurvenformen
+fehlt noch der Ausgangskondensator.
+
+15
+00:01:21,103 --> 00:01:27,134
+„Steady state“ wählen. Jouleon simuliert die
+Schaltung, bis sich jeder Takt genau wiederholt.
+
+16
+00:01:27,284 --> 00:01:31,204
+Der kleine Rechner neben dem
+Feld bestimmt den Wert für uns.
+
+17
+00:01:31,354 --> 00:01:35,993
+1 % von 850 V sind 8,5 V Rippel.
+
+18
+00:01:36,143 --> 00:01:39,806
+Jouleon verlangt mindestens 7,3 µF.
+
+19
+00:01:39,956 --> 00:01:44,153
+Wir runden auf 7,5 µF auf und rechnen neu.
+
+20
+00:01:45,901 --> 00:01:52,060
+Die Simulation bestätigt die Formel: wieder
+51 W. Und jetzt haben wir auch Kurvenformen.
+
+21
+00:01:52,210 --> 00:01:58,453
+Jouleon zeigt auch die Belastung des
+Ausgangskondensators: 12,5 A effektiv.
+
+22
+00:01:58,983 --> 00:02:01,964
+Jetzt zum Plot. Wir öffnen
+ihn im ganzen Fenster.
+
+23
+00:02:02,131 --> 00:02:09,549
+Das ist der Spulenstrom. Die Tabelle zeigt 25 A
+Mittelwert und 5 A Spitze-Spitze, wie vorgegeben.
+
+24
+00:02:09,699 --> 00:02:16,989
+Ein Klick setzt Cursor A, ein Rechtsklick Cursor
+B. So liest man die Einschaltzeit ab: 5,3 µs.
+
+25
+00:02:17,139 --> 00:02:19,907
+Die Differenz der Cursor
+steht unter dem Diagramm.
+
+26
+00:02:20,057 --> 00:02:21,980
+Jetzt kommt die Ausgangsspannung dazu.
+
+27
+00:02:22,409 --> 00:02:27,949
+8,3 V Rippel. Das ist knapp unter
+1 %, der Kondensator passt also.
+
+28
+00:02:28,099 --> 00:02:34,173
+Mit Signalen lässt sich auch rechnen. Ausgangsspannung
+mal Laststrom ergibt die Ausgangsleistung.
+
+29
+00:02:34,717 --> 00:02:41,751
+Bisher waren die Schalter ideal. Für eine echte Schaltflanke
+„Switching edge“ drücken und die Flanke im Diagramm anklicken.
+
+30
+00:02:41,901 --> 00:02:47,634
+Unser MOSFET, 10 Ω Gatewiderstand
+und 100 ns Totzeit.
+
+31
+00:02:47,784 --> 00:02:49,111
+Dann rechnen.
+
+32
+00:02:53,303 --> 00:03:01,873
+Jetzt sieht man die echte Flanke. Die Spannung
+schwingt bis 953 V über. Das Bauteil verträgt 1200 V.
+
+33
+00:03:02,023 --> 00:03:06,220
+Weiter unten stehen die Ströme, die
+Gatespannungen und die Wärme in jedem Chip.
+
+34
+00:03:06,812 --> 00:03:11,035
+Sind 100 kHz eine gute Wahl?
+Das zeigt ein Parameter-Sweep.
+
+35
+00:03:11,185 --> 00:03:15,040
+Wir variieren die Schaltfrequenz
+von 20 bis 200 kHz.
+
+36
+00:03:17,150 --> 00:03:21,453
+Die Verluste steigen mit der
+Frequenz, von 32 auf 75 W.
+
+37
+00:03:21,603 --> 00:03:27,869
+Eine kleinere Frequenz spart Verluste, braucht
+aber eine größere Spule. Wir bleiben bei 100 kHz.
+
+38
+00:03:28,399 --> 00:03:32,766
+Das Projekt mit Strg und S speichern. Die
+Datei bleibt auf dem eigenen Rechner.
+
+39
+00:03:32,916 --> 00:03:38,265
+In einem realen Wandler sitzen beide Schalter auf einem
+Kühlkörper. Wir wählen den gemeinsamen Kühlkörper.
+
+40
+00:03:38,415 --> 00:03:45,214
+0,3 K/W von jedem Gehäuse zum Kühlkörper
+und 0,6 K/W vom Kühlkörper zur Luft.
+
+41
+00:03:45,364 --> 00:03:49,454
+Für das Lastprofil gehen wir zurück
+zur schnellen Formel und rechnen.
+
+42
+00:03:50,185 --> 00:03:54,318
+Hinter dem Plus liegen alle weiteren
+Seiten. Wir öffnen das Lastprofil.
+
+43
+00:03:54,468 --> 00:04:00,158
+Ein Fahrprofil ist eine Tabelle aus Zeit und
+Laststrom. Wir importieren es als CSV-Datei.
+
+44
+00:04:00,308 --> 00:04:02,503
+Die Datei liegt in unserem Projektordner.
+
+45
+00:04:02,653 --> 00:04:05,761
+Zehn Minuten, mit Lasten zwischen 4 und 14 A.
+
+46
+00:04:05,911 --> 00:04:10,151
+Der Kühlkörper speichert
+Wärme. Wir tragen 150 J/K ein.
+
+47
+00:04:10,301 --> 00:04:12,129
+Jetzt das Profil rechnen.
+
+48
+00:04:13,088 --> 00:04:20,612
+Die Sperrschichttemperatur folgt der Last. Am
+heißesten sind es 105 °C, am Ende der 14-A-Spitze.
+
+49
+00:04:20,762 --> 00:04:25,903
+Die Rainflow-Zählung listet die Temperaturzyklen,
+die Grundlage für eine Lebensdauerschätzung.
+
+50
+00:04:26,433 --> 00:04:30,694
+Jetzt die Spule. Die Magnetik-Seite
+legt sie für unseren Wandler aus.
+
+51
+00:04:31,131 --> 00:04:36,352
+Der Zielwert steht schon da:
+424 µH, aus dem Stromrippel.
+
+52
+00:04:36,502 --> 00:04:44,240
+Die Bibliothek enthält echte Kerne und Materialien des Herstellers
+Magnetics. Wir nehmen den größten E-Kern und ein Pulvermaterial.
+
+53
+00:04:44,390 --> 00:04:51,957
+Die Wicklung ist HF-Litze gegen den Skineffekt
+des Rippelstroms: 800 Einzeldrähte mit 0,1 mm.
+
+54
+00:04:52,107 --> 00:04:59,908
+Wie viele Windungen? Beim Pulverkern ist der Luftspalt im Material verteilt.
+Wir schalten den zusätzlichen Spalt aus und lassen einen Vorschlag rechnen.
+
+55
+00:05:00,058 --> 00:05:04,190
+Ein Entwurf hält alle Grenzen ein:
+37 Windungen. Wir übernehmen ihn.
+
+56
+00:05:06,699 --> 00:05:18,064
+Bei 25 A hat die Spule noch 436 µH. Ohne Strom sind es 586,
+denn das Pulver verliert unter Gleichstrom an Permeabilität.
+
+57
+00:05:18,214 --> 00:05:21,813
+Sie verliert 26 W und wird 81 °C warm.
+
+58
+00:05:21,963 --> 00:05:29,635
+Jouleon sagt auch, wo ein Modell an Grenzen stößt: Hier ist der
+Kernverlust wegen der Gleichstromvormagnetisierung wohl höher.
+
+59
+00:05:29,785 --> 00:05:39,123
+Jetzt kommt die Spule in die Verlustbilanz. Im Projekt tragen wir die Werte
+des Entwurfs ein: Induktivität, Kernvolumen, Querschnitt und Windungen.
+
+60
+00:05:39,273 --> 00:05:48,312
+Aus dem Entwurf folgen auch die Wicklung mit
+23,4 mΩ bei 20 °C und 1,57 K/W zur Luft.
+
+61
+00:05:48,462 --> 00:05:58,483
+Noch einmal rechnen: Der ganze Wandler verliert jetzt 77 W, ein
+Drittel davon in der Spule. Der Wirkungsgrad beträgt 99,2 %.
+
+62
+00:05:59,013 --> 00:06:02,414
+Ein Klick exportiert alles als PDF-Bericht.
+
+63
+00:06:07,403 --> 00:06:13,519
+Den Schaltplan hat Jouleon schon gezeichnet:
+Quelle, Spule, zwei Schalter, Kondensator und Last.
+
+64
+00:06:13,669 --> 00:06:19,056
+Diese Ansicht ist nur zum Lesen. Zum Ändern
+als eigene Schaltung weiterbearbeiten.
+
+65
+00:06:19,206 --> 00:06:24,960
+Jetzt haben wir den ganzen Editor: Bauteile links,
+Eigenschaften rechts, die Simulation unten.
+
+66
+00:06:25,110 --> 00:06:29,712
+Den Kondensator anklicken:
+Unsere 7,5 µF stehen schon drin.
+
+67
+00:06:29,862 --> 00:06:34,289
+Was passiert bei einem Lastsprung? Wir setzen
+eine zweite Stromquelle neben die Last.
+
+68
+00:06:34,439 --> 00:06:37,270
+Die Leitung zum Ausgang
+ziehen und eine Masse setzen.
+
+69
+00:06:41,007 --> 00:06:44,798
+Die Quelle springt nach 1 ms von null auf 3 A.
+
+70
+00:06:49,396 --> 00:06:53,191
+Dafür braucht es eine
+Transientensimulation über 5 ms.
+
+71
+00:06:55,122 --> 00:07:01,814
+Ohne Regler schwingt die Ausgangsspannung
+zwischen 800 und 900 V, fast ohne Dämpfung.
+
+72
+00:07:01,964 --> 00:07:05,286
+Also fügen wir einen Regler hinzu
+und wählen die PID-Vorlage.
+
+73
+00:07:05,436 --> 00:07:11,894
+Der Regler ist ein kurzes Skript, das einmal pro Schaltperiode
+läuft, genau wie auf einem echten Mikrocontroller.
+
+74
+00:07:12,044 --> 00:07:15,750
+Wir tragen den Sollwert 850
+V und die Verstärkungen ein.
+
+75
+00:07:18,054 --> 00:07:25,387
+Diese Werte haben wir vorher mit dem Werkzeug zur
+Reglerauslegung im Assistenten berechnet, für 60° Phasenreserve.
+
+76
+00:07:25,537 --> 00:07:31,291
+Tastgrad und Integrator starten bei 0,53,
+dem Wert im eingeschwungenen Zustand.
+
+77
+00:07:31,441 --> 00:07:33,338
+Übernehmen und noch einmal simulieren.
+
+78
+00:07:34,459 --> 00:07:40,102
+Jetzt bricht die Spannung ein, erholt sich, und
+ist etwa 1 ms nach dem Lastsprung wieder ruhig.
+
+79
+00:07:40,632 --> 00:07:48,562
+Hinter dem Plus gibt es noch mehr: Optimierer, Messkette,
+Datenblatt-Import, Versionen mit Git und einen 2D-Feldlöser.
+
+80
+00:07:48,712 --> 00:07:54,509
+Der Feldlöser zeigt den Skineffekt, hier
+in einem massiven Draht mit 2 mm Radius.
+
+81
+00:07:54,659 --> 00:08:02,503
+Bei 100 kHz fließt Strom nur nahe der Oberfläche. Unserem
+Rippelstrom ginge es genauso, deshalb ist die Wicklung aus Litze.
+
+82
+00:08:02,653 --> 00:08:12,695
+Wer mag, lässt einen Assistenten die App bedienen, mit lokalem Modell oder in der
+Cloud. Er ist standardmäßig aus, und jede Zahl kommt weiterhin aus dem Rechenkern.
+
+83
+00:08:13,225 --> 00:08:19,619
+Das war der Rundgang. Jouleon herunterladen oder direkt im
+Browser ausprobieren. Viel Spaß mit dem eigenen Wandler!
