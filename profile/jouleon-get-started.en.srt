@@ -1,0 +1,404 @@
+1
+00:00:00,350 --> 00:00:09,471
+Welcome to Jouleon. In this video, we design a boost converter,
+from 400 to 850 volts, and use the main tools of the app.
+
+2
+00:00:10,621 --> 00:00:15,671
+When Jouleon starts, you see examples to
+open, and an input line for commands.
+
+3
+00:00:15,821 --> 00:00:19,485
+We start from scratch: click New,
+and pick the boost converter.
+
+4
+00:00:19,635 --> 00:00:21,702
+First, a name for the project.
+
+5
+00:00:22,975 --> 00:00:27,937
+Now the operating point: 400
+volts in, 850 volts out.
+
+6
+00:00:28,087 --> 00:00:35,121
+25 amps at 400 volts are 10 kilowatts,
+so the output current is 11.76 amps.
+
+7
+00:00:35,271 --> 00:00:40,364
+The ripple current is 5 amps, peak to
+peak, and we switch at 100 kilohertz.
+
+8
+00:00:40,514 --> 00:00:47,072
+For both switches we take a real part from the
+library: a 1200 volt silicon carbide MOSFET.
+
+9
+00:00:47,222 --> 00:00:51,653
+Cooling: 1 kelvin per watt from the
+case to the ambient, for each switch.
+
+10
+00:00:52,322 --> 00:00:57,222
+That is all we need for a first answer.
+Press Calculate, or Control and Enter.
+
+11
+00:00:57,372 --> 00:01:02,562
+51 watts of loss in the switches,
+and 99.5 percent efficiency.
+
+12
+00:01:02,712 --> 00:01:07,528
+The bars show where the loss comes from:
+conduction in blue, switching in orange.
+
+13
+00:01:07,678 --> 00:01:14,264
+The table gives the junction temperatures. The low
+side runs at 98 degrees, well below its limit.
+
+14
+00:01:14,794 --> 00:01:20,953
+That was the fast formula. Next, we want waveforms,
+and for them the output capacitor is missing.
+
+15
+00:01:21,103 --> 00:01:27,134
+Choose steady state. Jouleon now simulates the
+circuit, until every cycle repeats itself.
+
+16
+00:01:27,284 --> 00:01:31,204
+The small calculator next to the
+field finds the value for us.
+
+17
+00:01:31,354 --> 00:01:35,993
+One percent of 850 volts
+is 8.5 volts of ripple.
+
+18
+00:01:36,143 --> 00:01:39,806
+Jouleon asks for at least 7.3 microfarads.
+
+19
+00:01:39,956 --> 00:01:44,153
+We round up to 7.5 microfarads,
+and calculate again.
+
+20
+00:01:45,901 --> 00:01:52,060
+The simulation confirms the formula: again
+51 watts. And now we have waveforms, too.
+
+21
+00:01:52,210 --> 00:01:58,453
+Jouleon also shows the load on the
+output capacitor: 12.5 amps RMS.
+
+22
+00:01:58,983 --> 00:02:01,964
+Now to the plot. We open
+it on the full window.
+
+23
+00:02:02,131 --> 00:02:09,549
+This is the inductor current. The table shows a mean
+of 25 amps, and 5 amps peak to peak, as specified.
+
+24
+00:02:09,699 --> 00:02:16,989
+A click sets cursor A, a right click sets cursor
+B. So you can read the on time, 5.3 microseconds.
+
+25
+00:02:17,139 --> 00:02:19,907
+The difference of the cursors
+stands below the plot.
+
+26
+00:02:20,057 --> 00:02:21,980
+Now add the output voltage.
+
+27
+00:02:22,409 --> 00:02:27,949
+8.3 volts of ripple. That is just under
+one percent, so our capacitor is right.
+
+28
+00:02:28,099 --> 00:02:34,173
+You can also calculate with signals. Output
+voltage times load current gives the output power.
+
+29
+00:02:34,717 --> 00:02:41,751
+So far, the switches were ideal. To see a real switching edge,
+press Switching edge, and click on the edge in the plot.
+
+30
+00:02:41,901 --> 00:02:47,634
+Pick our MOSFET, gate resistors of 10
+ohms, and a dead time of 100 nanoseconds.
+
+31
+00:02:47,784 --> 00:02:49,111
+Then calculate.
+
+32
+00:02:53,303 --> 00:03:01,873
+Now you see the real edge. The voltage overshoots to
+953 volts, and rings. The device can take 1200 volts.
+
+33
+00:03:02,023 --> 00:03:06,220
+Further down are the currents, the gate
+voltages, and the heat in each chip.
+
+34
+00:03:06,812 --> 00:03:11,035
+Is 100 kilohertz a good choice?
+A parameter sweep answers that.
+
+35
+00:03:11,185 --> 00:03:15,040
+We vary the switching frequency
+from 20 to 200 kilohertz.
+
+36
+00:03:17,150 --> 00:03:21,453
+The loss grows with the
+frequency, from 32 to 75 watts.
+
+37
+00:03:21,603 --> 00:03:27,869
+A lower frequency would save loss, but it needs
+a larger inductor. We stay at 100 kilohertz.
+
+38
+00:03:28,399 --> 00:03:32,766
+Save the project with Control and
+S. The file stays on your computer.
+
+39
+00:03:32,916 --> 00:03:38,265
+In a real converter, both switches sit on one
+heat sink. We switch to the common heat sink.
+
+40
+00:03:38,415 --> 00:03:45,214
+0.3 kelvin per watt from each case to the heat
+sink, and 0.6 from the heat sink to the air.
+
+41
+00:03:45,364 --> 00:03:49,454
+For the load profile we go back to
+the fast formula, and calculate.
+
+42
+00:03:50,185 --> 00:03:54,318
+Behind the plus, there are all the
+other pages. We open the load profile.
+
+43
+00:03:54,468 --> 00:04:00,158
+A drive cycle is a table of time and load
+current. We import it as a CSV file.
+
+44
+00:04:00,308 --> 00:04:02,503
+The file is in our project folder.
+
+45
+00:04:02,653 --> 00:04:05,761
+Ten minutes, with loads between 4 and 14 amps.
+
+46
+00:04:05,911 --> 00:04:10,151
+The heat sink stores heat. We
+enter 150 joules per kelvin.
+
+47
+00:04:10,301 --> 00:04:12,129
+Now calculate the profile.
+
+48
+00:04:13,088 --> 00:04:20,612
+The junction temperature follows the load. The hottest
+moment is 105 degrees, at the end of the 14 amp peak.
+
+49
+00:04:20,762 --> 00:04:25,903
+And the rainflow count lists the temperature
+cycles, the input for a lifetime estimate.
+
+50
+00:04:26,433 --> 00:04:30,694
+Now the inductor. The Magnetics
+page designs it for our converter.
+
+51
+00:04:31,131 --> 00:04:36,352
+The target is already there: 424
+microhenries, from the ripple current.
+
+52
+00:04:36,502 --> 00:04:44,240
+The library has real cores and materials of the manufacturer
+Magnetics. We take the largest E core, and a powder material.
+
+53
+00:04:44,390 --> 00:04:51,957
+The winding is litz wire, against the skin effect of
+the ripple current: 800 strands of 0.1 millimeters.
+
+54
+00:04:52,107 --> 00:04:59,908
+How many turns? The air gap of a powder core is spread over the
+material. So we switch off the extra gap, and ask for a proposal.
+
+55
+00:05:00,058 --> 00:05:04,190
+One design meets all limits:
+37 turns. We apply it.
+
+56
+00:05:06,699 --> 00:05:18,064
+At 25 amps, the inductor still has 436 microhenries. Without current
+it is 586, because the powder loses permeability under DC bias.
+
+57
+00:05:18,214 --> 00:05:21,813
+It loses 26 watts, and reaches 81 degrees.
+
+58
+00:05:21,963 --> 00:05:29,635
+Jouleon also tells you where a model reaches its limits.
+Here, the DC bias probably makes the core loss higher.
+
+59
+00:05:29,785 --> 00:05:39,123
+Now the inductor joins the loss balance. In the project, we enter the
+values of the design: inductance, core volume, cross-section, and turns.
+
+60
+00:05:39,273 --> 00:05:48,312
+From the design we also take the winding, 23.4 milliohms
+at 20 degrees, and 1.57 kelvin per watt to the air.
+
+61
+00:05:48,462 --> 00:05:58,483
+Calculate once more. The whole converter now loses 77 watts, and the
+inductor makes up a third of it. The efficiency is 99.2 percent.
+
+62
+00:05:59,013 --> 00:06:02,414
+One click exports all of this as a PDF report.
+
+63
+00:06:07,403 --> 00:06:13,519
+Jouleon has drawn the schematic for us: source,
+inductor, two switches, capacitor, and load.
+
+64
+00:06:13,669 --> 00:06:19,056
+This view is read-only. To change the circuit,
+continue editing it as your own circuit.
+
+65
+00:06:19,206 --> 00:06:24,960
+Now we have the full editor: parts on the left,
+properties on the right, and the simulation below.
+
+66
+00:06:25,110 --> 00:06:29,712
+Select the capacitor: our 7.5
+microfarads are already there.
+
+67
+00:06:29,862 --> 00:06:34,289
+What happens when the load jumps? We add
+a second current source next to the load.
+
+68
+00:06:34,439 --> 00:06:37,270
+Draw the wire to the
+output, and place a ground.
+
+69
+00:06:41,007 --> 00:06:44,798
+The source jumps from zero to
+3 amps after 1 millisecond.
+
+70
+00:06:49,396 --> 00:06:53,191
+For this we need a transient
+simulation, of 5 milliseconds.
+
+71
+00:06:55,122 --> 00:07:01,814
+Without a controller, the output voltage swings
+between 800 and 900 volts, with almost no damping.
+
+72
+00:07:01,964 --> 00:07:05,286
+So we add a controller,
+and pick the PID template.
+
+73
+00:07:05,436 --> 00:07:11,894
+The controller is a short script, that runs once per
+switching period, just like on a real microcontroller.
+
+74
+00:07:12,044 --> 00:07:15,750
+We enter the reference of
+850 volts, and the gains.
+
+75
+00:07:18,054 --> 00:07:25,387
+We calculated these gains beforehand, with the controller
+design tool of the assistant, for 60 degrees of phase margin.
+
+76
+00:07:25,537 --> 00:07:31,291
+Both the duty cycle and the integrator
+start at 0.53, the steady state value.
+
+77
+00:07:31,441 --> 00:07:33,338
+Apply, and simulate again.
+
+78
+00:07:34,459 --> 00:07:40,102
+Now the voltage dips and recovers, and it is
+settled about 1 millisecond after the load step.
+
+79
+00:07:40,632 --> 00:07:48,562
+There is more behind the plus: an optimizer, a measurement chain,
+datasheet import, versions with Git, and a 2D field solver.
+
+80
+00:07:48,712 --> 00:07:54,509
+The field solver shows the skin effect, here in
+a solid wire with a radius of 2 millimeters.
+
+81
+00:07:54,659 --> 00:08:02,503
+At 100 kilohertz, current flows only near the surface. Our
+ripple current would do the same, so the winding is litz wire.
+
+82
+00:08:02,653 --> 00:08:12,695
+And if you like, an assistant can operate the app for you, with a local model or in the
+cloud. It is off by default, and every number still comes from the simulation core.
+
+83
+00:08:13,225 --> 00:08:19,619
+That is the tour. Download Jouleon, or try it right
+in the browser. Have fun with your own converter!

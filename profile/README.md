@@ -9,6 +9,19 @@ Local first.
 [Intro video](https://github.com/jouleon/.github/blob/main/profile/jouleon-intro.mp4) (MP4, 28 seconds,
 with sound). Recorded with Jouleon 3.10.0.
 
+## Get started
+
+[![Get started with Jouleon: a boost converter from 400 V to 850 V, 10 kW, from the first number to the report](https://raw.githubusercontent.com/jouleon/.github/main/profile/jouleon-get-started.jpg)](https://github.com/jouleon/.github/blob/main/profile/jouleon-get-started.mp4)
+
+The [get-started video](https://github.com/jouleon/.github/blob/main/profile/jouleon-get-started.mp4)
+(MP4, 19 MB, 8 minutes, with sound) designs a boost converter from 400 V to 850 V step by step:
+losses, output capacitor, plot, a real switching edge, parameter sweep, load profile, inductor
+with a real core, PDF report, schematic editor and a digital controller. Recorded with Jouleon
+3.10.0, with a synthetic voice. Subtitles are in the video file (English, German) and as separate
+files:
+[English](https://github.com/jouleon/.github/blob/main/profile/jouleon-get-started.en.srt),
+[German](https://github.com/jouleon/.github/blob/main/profile/jouleon-get-started.de.srt).
+
 The name: Joule effect + **EON** – *Electro-thermal Operating Network*, *Electrical
 Optimization and Numerical thermal analysis*, *Electro-thermal Orchestrated Numerics*,
 *Energy Of Nets*.
