@@ -384,21 +384,56 @@ There is more behind the plus: an optimizer, a measurement chain,
 datasheet import, versions with Git, and a 2D field solver.
 
 80
-00:07:48,712 --> 00:07:54,509
-The field solver shows the skin effect, here in
-a solid wire with a radius of 2 millimeters.
+00:07:49,092 --> 00:07:53,033
+Now let us look inside our
+inductor, with the 2D field solver.
 
 81
-00:07:54,659 --> 00:08:02,503
-At 100 kilohertz, current flows only near the surface. Our
-ripple current would do the same, so the winding is litz wire.
+00:07:53,183 --> 00:08:00,558
+Under Geometry, we open a drawing of our inductor:
+the real E core, with all 37 turns of litz wire.
 
 82
-00:08:02,653 --> 00:08:12,695
+00:08:00,922 --> 00:08:06,655
+The permeability of this powder core falls with the
+current, so we choose the non-linear calculation.
+
+83
+00:08:06,805 --> 00:08:10,616
+We go up to 25 amps, in
+8 steps. Then calculate.
+
+84
+00:08:10,864 --> 00:08:16,552
+With more current, the inductance falls. L diff
+is the inductance that the current ripple sees.
+
+85
+00:08:16,702 --> 00:08:28,066
+At 25 amps, we read 13.29 millihenries per meter. Times
+34.93 millimeters of core depth, that is 464 microhenries.
+
+86
+00:08:28,216 --> 00:08:34,888
+The inductor design gave 436. So both
+calculations agree within about 6 percent.
+
+87
+00:08:35,038 --> 00:08:41,837
+The field map shows the flux at 25 amps. It runs through
+the center leg, and back through both outer legs.
+
+88
+00:08:41,987 --> 00:08:50,130
+At the inner corners of the windows, the flux is densest. A
+click places a probe: the center leg carries about 0.3 tesla.
+
+89
+00:08:50,660 --> 00:09:00,702
 And if you like, an assistant can operate the app for you, with a local model or in the
 cloud. It is off by default, and every number still comes from the simulation core.
 
-83
-00:08:13,225 --> 00:08:19,619
+90
+00:09:01,232 --> 00:09:07,626
 That is the tour. Download Jouleon, or try it right
 in the browser. Have fun with your own converter!
