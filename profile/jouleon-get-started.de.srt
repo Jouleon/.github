@@ -386,51 +386,51 @@ Jetzt schauen wir mit dem
 2D-Feldlöser in unsere Spule hinein.
 
 81
-00:07:53,183 --> 00:08:00,558
-Unter „Geometry“ öffnen wir eine Zeichnung unserer
+00:07:53,183 --> 00:08:00,814
+Unter „Geometry“ öffnen wir den Querschnitt unserer
 Spule: der echte E-Kern mit allen 37 Windungen Litze.
 
 82
-00:08:00,922 --> 00:08:06,655
+00:08:01,063 --> 00:08:06,795
 Die Permeabilität dieses Pulverkerns sinkt mit
 dem Strom, deshalb rechnen wir nichtlinear.
 
 83
-00:08:06,805 --> 00:08:10,616
+00:08:06,945 --> 00:08:10,756
 Wir gehen bis 25 A, in 8
 Schritten. Dann rechnen.
 
 84
-00:08:10,864 --> 00:08:16,552
+00:08:11,005 --> 00:08:16,692
 Mit mehr Strom sinkt die Induktivität. L_diff
 ist die Induktivität, die der Stromrippel sieht.
 
 85
-00:08:16,702 --> 00:08:28,066
+00:08:16,842 --> 00:08:28,207
 Bei 25 A lesen wir 13,29 mH pro Meter ab.
 Mal 34,93 mm Kerntiefe sind das 464 µH.
 
 86
-00:08:28,216 --> 00:08:34,888
+00:08:28,357 --> 00:08:35,028
 Die Spulenauslegung ergab 436 µH. Beide
 Rechnungen liegen also nur etwa 6 % auseinander.
 
 87
-00:08:35,038 --> 00:08:41,837
+00:08:35,178 --> 00:08:41,978
 Das Feldbild zeigt den Fluss bei 25 A. Er läuft durch
 den Mittelschenkel und über beide Außenschenkel zurück.
 
 88
-00:08:41,987 --> 00:08:50,130
+00:08:42,128 --> 00:08:50,271
 An den inneren Fensterecken ist der Fluss am dichtesten. Ein
 Klick setzt eine Sonde: Im Mittelschenkel sind es etwa 0,3 T.
 
 89
-00:08:50,660 --> 00:09:00,702
+00:08:50,801 --> 00:09:00,843
 Wer mag, lässt einen Assistenten die App bedienen, mit lokalem Modell oder in der
 Cloud. Er ist standardmäßig aus, und jede Zahl kommt weiterhin aus dem Rechenkern.
 
 90
-00:09:01,232 --> 00:09:07,626
+00:09:01,373 --> 00:09:07,767
 Das war der Rundgang. Jouleon herunterladen oder direkt im
 Browser ausprobieren. Viel Spaß mit dem eigenen Wandler!
