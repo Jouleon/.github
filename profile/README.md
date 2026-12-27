@@ -35,7 +35,7 @@ design inductors.
 
 - **[Step-by-step guide](https://github.com/jouleon/jouleon/wiki/MCP-Server)** for Claude Desktop, Claude Code
   and other clients
-- Downloads: MCP package for Claude Desktop (one file) and the program `jouleon` for Windows and Linux, in every
+- Downloads: MCP package for Claude Desktop on Windows (one file) and the program `jouleon` for Windows and Linux, in every
   [release](https://github.com/jouleon/jouleon/releases) from v3.12.0 on
 - For developers: [jouleon-mcp](https://github.com/jouleon/jouleon-mcp), the server as a Rust crate
 
