@@ -22,6 +22,23 @@ inductor. Recorded with Jouleon 3.10.0, with a synthetic voice. Subtitles are in
 [English](https://github.com/jouleon/.github/blob/main/profile/jouleon-get-started.en.srt),
 [German](https://github.com/jouleon/.github/blob/main/profile/jouleon-get-started.de.srt).
 
+## Use it from Claude (MCP)
+
+Jouleon has an MCP server (Model Context Protocol). Connect it to Claude Desktop, Claude Code or another
+MCP client and describe what you need:
+
+> Design a SEPIC converter from 24 V to 12 V, 2 A, 200 kHz with Jouleon. Simulate it and save the schematic.
+
+Claude creates the circuit, simulates it with Jouleon's solvers on your computer and gives you a schematic
+that opens in the app. It can also calculate the losses and temperatures of your projects, compare parts and
+design inductors.
+
+- **[Step-by-step guide](https://github.com/jouleon/jouleon/wiki/MCP-Server)** for Claude Desktop, Claude Code
+  and other clients
+- Downloads: MCP package for Claude Desktop (one file) and the program `jouleon` for Windows and Linux, in every
+  [release](https://github.com/jouleon/jouleon/releases) from v3.12.0 on
+- For developers: [jouleon-mcp](https://github.com/jouleon/jouleon-mcp), the server as a Rust crate
+
 The name: Joule effect + **EON** – *Electro-thermal Operating Network*, *Electrical
 Optimization and Numerical thermal analysis*, *Electro-thermal Orchestrated Numerics*,
 *Energy Of Nets*.
